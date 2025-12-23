@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chatbot - Powered by OpenAI & Gemini</title>
+    <meta name="description" content="Modern AI-powered chatbot with support for OpenAI and Google Gemini APIs">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="bg-orb orb-1"></div>
+        <div class="bg-orb orb-2"></div>
+        <div class="bg-orb orb-3"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2a10 10 0 0 1 10 10 10 10 0 0 1-10 10A10 10 0 0 1 2 12 10 10 0 0 1 12 2z" />
+                        <path d="M12 6v6l4 2" />
+                    </svg>
+                </div>
+                <h1>AI Chatbot</h1>
+            </div>
+            <div class="header-actions">
+                <div class="provider-selector">
+                    <button class="provider-btn active" data-provider="gemini">
+                        <span class="provider-icon gemini-icon">✦</span>
+                        Gemini
+                    </button>
+                    <button class="provider-btn" data-provider="openai">
+                        <span class="provider-icon openai-icon">◉</span>
+                        OpenAI
+                    </button>
+                </div>
+                <button class="settings-btn" id="settingsBtn" title="Settings">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3" />
+                        <path
+                            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Chat Container -->
+        <main class="chat-container" id="chatContainer">
+            <div class="chat-messages" id="chatMessages">
+                <!-- Welcome Message -->
+                <div class="message ai-message welcome-message">
+                    <div class="message-avatar">
+                        <span class="ai-avatar">✦</span>
+                    </div>
+                    <div class="message-content">
+                        <div class="message-bubble">
+                            <p>👋 Hello! I'm your AI assistant powered by <strong>Gemini</strong> and
+                                <strong>OpenAI</strong>.</p>
+                            <p>You can switch between providers using the buttons above. How can I help you today?</p>
+                        </div>
+                        <div class="message-time">Just now</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Input Area -->
+        <footer class="input-container">
+            <div class="input-wrapper">
+                <textarea id="messageInput" placeholder="Type your message here..." rows="1"
+                    maxlength="4000"></textarea>
+                <button class="send-btn" id="sendBtn" disabled>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="22" y1="2" x2="11" y2="13" />
+                        <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                    </svg>
+                </button>
+            </div>
+            <div class="input-info">
+                <span class="char-count"><span id="charCount">0</span>/4000</span>
+                <span class="hint">Press Enter to send, Shift+Enter for new line</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal-overlay" id="settingsModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>⚙️ Settings</h2>
+                <button class="close-btn" id="closeSettings">&times;</button>
+            </div>
+            <div class="modal-content">
+                <div class="setting-group">
+                    <h3>API Configuration</h3>
+                    <p class="setting-description">Enter your API keys to enable the chatbot. Keys are stored locally.
+                    </p>
+
+                    <div class="api-input-group">
+                        <label for="geminiKey">
+                            <span class="provider-icon gemini-icon">✦</span>
+                            Gemini API Key
+                        </label>
+                        <div class="api-input-wrapper">
+                            <input type="password" id="geminiKey" placeholder="Enter your Gemini API key...">
+                            <button class="toggle-visibility" data-target="geminiKey">👁️</button>
+                        </div>
+                        <button class="save-key-btn" data-provider="gemini">Save Gemini Key</button>
+                        <span class="api-status" id="geminiStatus"></span>
+                    </div>
+
+                    <div class="api-input-group">
+                        <label for="openaiKey">
+                            <span class="provider-icon openai-icon">◉</span>
+                            OpenAI API Key
+                        </label>
+                        <div class="api-input-wrapper">
+                            <input type="password" id="openaiKey" placeholder="Enter your OpenAI API key...">
+                            <button class="toggle-visibility" data-target="openaiKey">👁️</button>
+                        </div>
+                        <button class="save-key-btn" data-provider="openai">Save OpenAI Key</button>
+                        <span class="api-status" id="openaiStatus"></span>
+                    </div>
+                </div>
+
+                <div class="setting-group">
+                    <h3>Chat Actions</h3>
+                    <button class="action-btn danger" id="clearChat">
+                        🗑️ Clear Conversation
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+
+</html>
